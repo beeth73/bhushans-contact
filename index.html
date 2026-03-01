@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Google Contacts Clone</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Sticky Header -->
+    <header class="header">
+        <div class="header-content">
+            <h1 class="header-title">
+                <span class="material-icons">contacts</span>
+                Contacts
+            </h1>
+            <div class="search-container">
+                <span class="material-icons search-icon">search</span>
+                <input 
+                    type="text" 
+                    id="searchInput" 
+                    class="search-bar" 
+                    placeholder="Search contacts..."
+                    autocomplete="off"
+                >
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <div class="main-container">
+        <!-- Left Sidebar: Form -->
+        <aside class="sidebar">
+            <div class="form-section">
+                <h2 class="form-title">Create Contact</h2>
+                
+                <form id="contactForm" class="contact-form">
+                    <input type="hidden" id="editId" value="">
+                    
+                    <div class="form-group">
+                        <label for="nameInput">Name</label>
+                        <input 
+                            type="text" 
+                            id="nameInput" 
+                            placeholder="Enter name"
+                            required
+                            autocomplete="off"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="emailInput">Email</label>
+                        <input 
+                            type="email" 
+                            id="emailInput" 
+                            placeholder="Enter email"
+                            required
+                            autocomplete="off"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phoneInput">Phone</label>
+                        <input 
+                            type="tel" 
+                            id="phoneInput" 
+                            placeholder="Enter phone"
+                            required
+                            autocomplete="off"
+                        >
+                    </div>
+
+                    <div class="form-buttons">
+                        <button type="submit" id="submitBtn" class="btn btn-primary">Add Contact</button>
+                        <button type="button" id="cancelBtn" class="btn btn-secondary" style="display: none;">Cancel</button>
+                    </div>
+                </form>
+            </div>
+        </aside>
+
+        <!-- Right Main Section: Contact List -->
+        <main class="contacts-section">
+            <div id="contactsList" class="contacts-list">
+                <!-- Contacts will be rendered here -->
+            </div>
+
+            <!-- Empty State -->
+            <div id="emptyState" class="empty-state">
+                <div class="empty-state-icon">
+                    <span class="material-icons">people_outline</span>
+                </div>
+                <h3>No contacts yet</h3>
+                <p>Add your first contact to get started</p>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
